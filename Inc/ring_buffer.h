@@ -34,4 +34,13 @@ void RingBuffer_Init(RingBuffer_t *rb);
  */
 bool RingBuffer_Write(RingBuffer_t *rb, uint8_t data);
 
+
+/**
+ * @brief Reads 1 byte of data from the buffer and updates the tail index.
+ * @param rb: Pointer to the RingBuffer_t instance.
+ * @param data: Pointer to the variable where the read data will be stored.
+ * @retval true if successful, false if the buffer is empty.
+ */
+bool RingBuffer_Read(RingBuffer_t *rb, uint8_t *data);
+
 #endif

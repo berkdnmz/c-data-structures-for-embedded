@@ -43,4 +43,26 @@ bool RingBuffer_Write(RingBuffer_t *rb, uint8_t data);
  */
 bool RingBuffer_Read(RingBuffer_t *rb, uint8_t *data);
 
+
+/**
+ * @brief Checks if the buffer has reached its maximum capacity.
+ * @param rb: Pointer to RingBuffer_t instance.
+ * @retval true if the buffer is at maximum capacity or the pointer is NULL, false otherwise.
+ */
+static inline bool RingBuffer_IsFull(RingBuffer_t *rb){
+	if(rb == NULL) return true;
+	return((rb->head + 1) % BUFFER_SIZE == rb->tail);
+}
+
+
+/**
+ * @brief Checks if the buffer contains no data.
+ * @param rb: Pointer to RingBuffer_t instance.
+ * @retval true if the buffer is empty or the pointer is NULL, false otherwise.
+ */
+static inline bool RingBuffer_IsEmpty(RingBuffer_t *rb){
+	if(rb == NULL) return true;
+	return(rb->head == rb->tail);
+}
+
 #endif

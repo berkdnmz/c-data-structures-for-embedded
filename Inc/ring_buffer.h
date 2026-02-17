@@ -5,6 +5,9 @@
 #include <stdbool.h>
 
 #define BUFFER_SIZE 256
+#if (BUFFER_SIZE & (BUFFER_SIZE - 1)) != 0
+    #error "Configuration Error: BUFFER_SIZE must be a power of 2 for bitwise wrap-around."
+#endif
 
 
 /**
@@ -51,7 +54,7 @@ bool RingBuffer_Read(RingBuffer_t *rb, uint8_t *data);
  */
 static inline bool RingBuffer_IsFull(RingBuffer_t *rb){
 	if(rb == NULL) return true;
-	return((rb->head + 1) % BUFFER_SIZE == rb->tail);
+	return(((rb->head + 1) & (BUFFER_SIZE - 1)) == rb->tail);
 }
 
 

@@ -31,4 +31,11 @@ typedef struct NodePool_t{
 	bool is_used[LINKED_LIST_MAX_SIZE];		/**< Parallel array to track node usage. */
 } NodePool_t;
 
+
+/**
+ * @brief Initializes the internal node pool by marking all nodes as available.
+ * @retval None.
+ */
+void LinkedList_Init(void);
+
 #endif /* LINKED_LIST_H */

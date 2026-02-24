@@ -1,6 +1,10 @@
 #ifndef LINKED_LIST_H
 #define LINKED_LIST_H
 
+#include <stdbool.h>
+
+#define LINKED_LIST_MAX_SIZE 10 /**< Maximum number of nodes in the static pool. */
+
 /**
  * @struct Node_t
  * @brief Generic singly linked list node.
@@ -13,5 +17,18 @@ typedef struct Node_t {
     void *data;        /**< Pointer to user-defined payload. */
     struct Node_t *next; /**< Pointer to next node, NULL if this is the last node. */
 } Node_t;
+
+
+/**
+ * @struct NodePool_t
+ * @brief Manages a static memory pool of nodes to avoid dynamic allocation.
+ *
+ * Contains storage for nodes and a usage flag array to track free and
+ * occupied status.
+ */
+typedef struct NodePool_t{
+	Node_t nodes[LINKED_LIST_MAX_SIZE];		/**< Array of pre-allocated nodes. */
+	bool is_used[LINKED_LIST_MAX_SIZE];		/**< Parallel array to track node usage. */
+} NodePool_t;
 
 #endif /* LINKED_LIST_H */

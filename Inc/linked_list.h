@@ -37,4 +37,16 @@ void LinkedList_Init(void);
  */
 Node_t* LinkedList_AllocateNode(void);
 
+
+/**
+ * @brief Frees a node allocated from the static pool.
+ *
+ * Verifies that the pointer lies within the valid memory range of the pool.
+ * If valid, marks the corresponding index as available in the internal
+ * tracking array. Ignores NULL or out-of-bounds pointers.
+ *
+ * @param node: Pointer to the node to be freed.
+ */
+void LinkedList_FreeNode(Node_t *node);
+
 #endif /* LINKED_LIST_H */

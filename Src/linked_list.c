@@ -31,3 +31,9 @@ Node_t* LinkedList_AllocateNode(void){
 	}
 	return NULL;
 }
+
+void LinkedList_FreeNode(Node_t *node){
+	if(!node || &node_pool.nodes[0] > node || &node_pool.nodes[LINKED_LIST_MAX_SIZE - 1] < node) return;
+	int index = node - &node_pool.nodes[0];
+	node_pool.is_used[index] = false;
+}

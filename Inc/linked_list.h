@@ -38,4 +38,16 @@ typedef struct NodePool_t{
  */
 void LinkedList_Init(void);
 
+
+/**
+ * @brief Allocates a new node from the static pool.
+ *
+ * Searches for an unused node. If found, marks it as used and
+ * clears its fields to ensure a clean state.
+ *
+ * @retval Pointer to the allocated node on success.
+ * @retval NULL if the static pool is full.
+ */
+Node_t* LinkedList_AllocateNode(void);
+
 #endif /* LINKED_LIST_H */

@@ -20,19 +20,6 @@ typedef struct Node_t {
 
 
 /**
- * @struct NodePool_t
- * @brief Manages a static memory pool of nodes to avoid dynamic allocation.
- *
- * Contains storage for nodes and a usage flag array to track free and
- * occupied status.
- */
-typedef struct NodePool_t{
-	Node_t nodes[LINKED_LIST_MAX_SIZE];		/**< Array of pre-allocated nodes. */
-	bool is_used[LINKED_LIST_MAX_SIZE];		/**< Parallel array to track node usage. */
-} NodePool_t;
-
-
-/**
  * @brief Initializes the internal node pool by marking all nodes as available.
  * @retval None.
  */

@@ -37,3 +37,16 @@ void LinkedList_FreeNode(Node_t *node){
 	int index = node - &node_pool.nodes[0];
 	node_pool.is_used[index] = false;
 }
+
+bool LinkedList_Prepend(LinkedList_t *list, void* data){
+	if(!list) return false;
+
+	Node_t *node = LinkedList_AllocateNode();
+	if(!node) return false;
+
+	node->data = data;
+	node->next = list->head;
+	list->head = node;
+
+	return true;
+}

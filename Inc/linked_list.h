@@ -20,6 +20,15 @@ typedef struct Node_t {
 
 
 /**
+ * @struct LinkedList_t
+ * @brief Represents a single linked list instance.
+ */
+typedef struct LinkedList_t {
+	Node_t *head;	/**< Pointer to the first node in this specific list. */
+} LinkedList_t;
+
+
+/**
  * @brief Initializes the internal node pool by marking all nodes as available.
  * @retval None.
  */
@@ -48,5 +57,19 @@ Node_t* LinkedList_AllocateNode(void);
  * @param node: Pointer to the node to be freed.
  */
 void LinkedList_FreeNode(Node_t *node);
+
+
+/**
+ * @brief Prepends a new node to the specified list.
+ *
+ * Allocates a node from the static pool and inserts it at the head of the given list.
+ *
+ * @param list Pointer to the linked list instance.
+ * @param data Pointer to the user data to be stored.
+ *
+ * @retval true if the operation is successful.
+ * @retval false if the static pool capacity is exhausted or list pointer is NULL.
+ */
+bool LinkedList_Prepend(LinkedList_t *list, void *data);
 
 #endif /* LINKED_LIST_H */

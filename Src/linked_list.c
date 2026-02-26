@@ -50,3 +50,8 @@ bool LinkedList_Prepend(LinkedList_t *list, void* data){
 
 	return true;
 }
+
+void LinkedList_InitList(LinkedList_t *list){
+	if (!list) return;
+	list->head = NULL;
+}

@@ -72,4 +72,15 @@ void LinkedList_FreeNode(Node_t *node);
  */
 bool LinkedList_Prepend(LinkedList_t *list, void *data);
 
+
+/**
+ * @brief Initializes a specific linked list instance.
+ *
+ * Sets the head pointer to NULL to ensure a clean state before
+ * any operations are performed.
+ *
+ * @param list Pointer to the specific linked list instance to initialize.
+ */
+void LinkedList_InitList(LinkedList_t *list);
+
 #endif /* LINKED_LIST_H */

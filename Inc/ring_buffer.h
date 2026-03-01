@@ -16,8 +16,8 @@
  */
 typedef struct {
 	uint8_t BUFFER[BUFFER_SIZE];
-	uint16_t head;
-	uint16_t tail;
+	volatile uint16_t head;
+	volatile uint16_t tail;
 }RingBuffer_t;
 
 
